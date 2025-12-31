@@ -49,7 +49,7 @@ EOH,)
             ->setDescription('Revalidate developer notification');
     }
 
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $output->writeln('');
         $output->writeln('<info>***** REVALIDATE DEVELOPER NOTIFICATION *****</info>');
