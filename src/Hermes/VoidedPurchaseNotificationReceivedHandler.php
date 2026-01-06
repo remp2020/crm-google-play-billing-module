@@ -60,7 +60,7 @@ class VoidedPurchaseNotificationReceivedHandler implements HandlerInterface
                 RecurrentPaymentStateEnum::Active->value,
             );
 
-            if ($lastRecurrentPayment && $this->recurrentPaymentsRepository->canBeStopped($lastRecurrentPayment)) {
+            if ($lastRecurrentPayment) {
                 $this->recurrentPaymentsRepository->stoppedBySystem($lastRecurrentPayment);
             }
         }
