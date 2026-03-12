@@ -82,7 +82,7 @@ class GooglePlayBilling extends GatewayAbstract implements RecurrentPaymentInter
         return PaymentStatusEnum::Prepaid->value;
     }
 
-    public function getSubscriptionExpiration(string $cid = null): \DateTime
+    public function getSubscriptionExpiration(?string $cid = null): \DateTime
     {
         $developerNotification = $this->developerNotificationsRepository->findBy('purchase_token', $cid);
         if (!$developerNotification) {

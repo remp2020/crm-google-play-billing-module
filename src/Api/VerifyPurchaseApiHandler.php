@@ -373,7 +373,7 @@ class VerifyPurchaseApiHandler extends ApiHandler
         UserTokenAuthorization $authorization,
         SubscriptionResponse $subscriptionResponse,
         ActiveRow $purchaseTokenRow,
-        string $locale = null,
+        ?string $locale = null,
     ) {
         $user = null;
 
