@@ -96,7 +96,7 @@ class DeveloperNotificationsRepository extends Repository
             'notification_type' => $notificationType,
             'status' => $status,
             'created_at' => new DateTime(),
-            'modified_at' => new DateTime(),
+            'updated_at' => new DateTime(),
         ]);
 
         if ($developerNotification instanceof ActiveRow) {
@@ -118,7 +118,7 @@ class DeveloperNotificationsRepository extends Repository
     {
         return $this->update($developerNotification, [
             'status' => $status,
-            'modified_at' => new DateTime(),
+            'updated_at' => new DateTime(),
         ]);
     }
 }
