@@ -873,7 +873,7 @@ JSON;
         $this->injectSubscriptionResponseIntoGooglePlayValidatorMock($googleResponseRestarted);
 
         // handler returns only bool value; check expected log for result (nothing logged)
-        $mockLogger = $this->createMock(ILogger::class);
+        $mockLogger = $this->createStub(ILogger::class);
         Debugger::setLogger($mockLogger);
 
         $result = $this->developerNotificationReceivedHandler->handle($hermesMessageCancelled);
