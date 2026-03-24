@@ -79,7 +79,6 @@ class ConfigsSeeder implements ISeeder
                 ->setDescription($description)
                 ->setValue($value)
                 ->setType(ApplicationConfig::TYPE_STRING)
-                ->setAutoload(true)
                 ->setConfigCategory($category)
                 ->setSorting($sorting)
                 ->save();
