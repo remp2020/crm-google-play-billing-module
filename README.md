@@ -1,7 +1,5 @@
 # Google Play Billing Module
 
-[![Translation status @ Weblate](https://hosted.weblate.org/widgets/remp-crm/-/google_play_billing-module/svg-badge.svg)](https://hosted.weblate.org/projects/remp-crm/google_play_billing-module/)
-
 ## Installation
 
 We recommend using Composer for installation and update management. To add CRM GooglePlay Billing extension to your [REMP CRM](https://github.com/remp2020/crm-skeleton/) application use following command:
