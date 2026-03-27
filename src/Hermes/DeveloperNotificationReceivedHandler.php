@@ -19,6 +19,7 @@ use Crm\PaymentsModule\Repositories\RecurrentPaymentsRepository;
 use Crm\SubscriptionsModule\Models\PaymentItem\SubscriptionTypePaymentItem;
 use Crm\SubscriptionsModule\Repositories\SubscriptionMetaRepository;
 use Crm\SubscriptionsModule\Repositories\SubscriptionsRepository;
+use Google\Service\AndroidPublisher\SubscriptionCancelSurveyResult;
 use Nette\Database\Table\ActiveRow;
 use Nette\Utils\DateTime;
 use Nette\Utils\Json;
@@ -685,6 +686,7 @@ class DeveloperNotificationReceivedHandler implements HandlerInterface
                 if ($userCancellationTime !== null) {
                     $cancelData['cancel_datetime'] = $userCancellationTime->format('Y-m-d H:i:s');
                 }
+                /** @var ?SubscriptionCancelSurveyResult $cancelSurveyResult */
                 $cancelSurveyResult = $subscriptionResponse->getRawResponse()->getCancelSurveyResult();
                 if ($cancelSurveyResult && $cancelSurveyResult->getCancelSurveyReason()) {
                     switch ($cancelSurveyResult->getCancelSurveyReason()) {
