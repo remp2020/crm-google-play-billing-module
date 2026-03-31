@@ -43,8 +43,7 @@ class VerifyPurchaseApiHandler extends ApiHandler
 {
     use JsonValidationTrait;
 
-    /** @var Validator */
-    private $googlePlayValidator;
+    private ?Validator $googlePlayValidator = null;
 
     public function __construct(
         private readonly AccessTokensRepository $accessTokensRepository,
