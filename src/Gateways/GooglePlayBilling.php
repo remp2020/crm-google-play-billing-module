@@ -9,6 +9,8 @@ use Crm\GooglePlayBillingModule\Models\SubscriptionResponseProcessor\Subscriptio
 use Crm\GooglePlayBillingModule\Repositories\DeveloperNotificationsRepository;
 use Crm\PaymentsModule\Models\Gateways\ExternallyChargedRecurrentPaymentInterface;
 use Crm\PaymentsModule\Models\Gateways\GatewayAbstract;
+use Crm\PaymentsModule\Models\Gateways\PaymentInstrumentEnum;
+use Crm\PaymentsModule\Models\Gateways\PaymentInstrumentInterface;
 use Crm\PaymentsModule\Models\Gateways\RecurrentPaymentInterface;
 use Crm\PaymentsModule\Models\Payment\PaymentStatusEnum;
 use Crm\PaymentsModule\Models\RecurrentPaymentFailStop;
@@ -27,7 +29,7 @@ use ReceiptValidator\GooglePlay\PurchaseResponse;
 use Tracy\Debugger;
 use Tracy\ILogger;
 
-class GooglePlayBilling extends GatewayAbstract implements RecurrentPaymentInterface, ExternallyChargedRecurrentPaymentInterface
+class GooglePlayBilling extends GatewayAbstract implements RecurrentPaymentInterface, ExternallyChargedRecurrentPaymentInterface, PaymentInstrumentInterface
 {
     public const GATEWAY_CODE = 'google_play_billing';
     public const GATEWAY_NAME = 'Google Play Billing';
@@ -248,5 +250,10 @@ class GooglePlayBilling extends GatewayAbstract implements RecurrentPaymentInter
     public function getResultMessage(): string
     {
         return 'OK';
+    }
+
+    public function getPaymentInstrument(ActiveRow $payment): PaymentInstrumentEnum
+    {
+        return PaymentInstrumentEnum::OnlinePaymentService;
     }
 }
