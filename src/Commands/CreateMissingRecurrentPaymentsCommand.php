@@ -100,7 +100,7 @@ class CreateMissingRecurrentPaymentsCommand extends Command
                 $usedPeriods = $this->getUsedPeriods($orderId->value);
 
                 // it is recurrent charge
-                if ($usedPeriods && $lastRecurrent && $lastPayment) {
+                if ($usedPeriods && $lastRecurrent) {
                     $output->write("    * setting <comment>charged</comment> status for previous recurrent #{$lastRecurrent->id}: ");
                     $this->setCharged($lastRecurrent, $payment);
                     $output->writeln("OK");
